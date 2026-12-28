@@ -1,3 +1,5 @@
+<img src="icons/icon-128.png" width="88" alt="">
+
 # Chrome History Cleaner
 
 Remove one search topic from your Chrome history, even when it spans dozens of sites. Search once, review the matches by site, then choose individual pages, multiple sites, or the full result set.
@@ -54,6 +56,8 @@ The interface follows your system theme and adapts to narrow windows. All screen
 </p>
 
 ## Privacy
+
+[Privacy policy](https://jhnvlglmlbrt.github.io/chrome-history-cleaner/) · [Chrome Web Store listing and permissions](store-assets/listing.md)
 
 The only permission is [history](https://developer.chrome.com/docs/extensions/reference/api/history). It lets the extension search and delete browsing history. The [Chrome adapter](internal/infra/chrome-history.js) calls `search` and `deleteUrl`. Results stay in the extension tab’s memory. No analytics, external servers or third-party runtime dependencies.
 
