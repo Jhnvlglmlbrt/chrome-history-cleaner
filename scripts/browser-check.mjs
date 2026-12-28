@@ -56,13 +56,18 @@ try {
     window.testErrors = [];
     window.addEventListener("error", event => window.testErrors.push(event.message));
     window.addEventListener("unhandledrejection", event => window.testErrors.push(String(event.reason)));
-    const sites = ["youtube.com","github.com","stackoverflow.com","developer.chrome.com","habr.com","news.ycombinator.com","example.com"];
+    const sites = [
+      ["developer.mozilla.org", 137], ["stackoverflow.com", 68], ["youtube.com", 51],
+      ["github.com", 51], ["css-tricks.com", 24], ["web.dev", 16], ["codepen.io", 9],
+      ["single.example", 1],
+    ].flatMap(([site, count]) => Array(count).fill(site));
+    const topics = ["Responsive layouts", "Named grid areas", "Auto-fit and auto-fill", "Nested grids"];
     window.fixture = Array.from({length:357}, (_,i) => ({
-      url:"https://" + sites[i % sites.length] + "/page/" + i,
-      title:"История разработки — заметки и материалы " + (i + 1),
+      url:"https://" + sites[i] + "/css-grid/" + i,
+      title:"CSS Grid — " + topics[i % topics.length] + " · Part " + (Math.floor(i / topics.length) + 1),
       lastVisitTime:Date.now() - i * 3600000,
     }));
-    window.fixture[356].url = "https://single.example/356";
+
     Object.defineProperty(window, "chrome", {configurable:true,value:{history:{
       search:async () => fixture.map(entry => ({...entry})),
       deleteUrl:async ({url}) => { mockCalls.push(url); },
@@ -72,7 +77,7 @@ try {
   await send("Page.navigate", {url:"file:///" + root.replaceAll("\\","/") + "/index.html"});
   await new Promise(resolve => setTimeout(resolve, 700));
   assert.equal(await evaluate('document.querySelector("#page-count").textContent'), "0");
-  await evaluate('document.querySelector("#query").value="разработка";document.querySelector("#search-form").requestSubmit()');
+  await evaluate('document.querySelector("#query").value="css grid";document.querySelector("#search-form").requestSubmit()');
   await new Promise(resolve => setTimeout(resolve, 200));
   assert.equal(await evaluate('document.querySelector("#page-count").textContent'), "357");
   assert.equal(await evaluate('document.querySelector("#site-count").textContent'), "8");
@@ -83,7 +88,11 @@ try {
     const screenshot = await send("Page.captureScreenshot", {format:"png"});
     await writeFile(path.join(root,"screenshots",name), Buffer.from(screenshot.data,"base64"));
   };
+  await evaluate('document.activeElement.blur(); document.querySelectorAll(".site-checkbox")[0].click(); document.querySelectorAll(".site-checkbox")[2].click()');
+  assert.equal(await evaluate('document.querySelector("#remove").disabled'), true);
+  assert.equal(await evaluate('/[\u0400-\u04ff]/.test(document.body.innerText)'), false);
   await capture("bento-desktop.png");
+  await evaluate('document.querySelector("#clear-sites").click()');
   await evaluate('document.querySelector("[data-page=last]").click()');
   assert.equal(await evaluate('document.querySelectorAll("#results li").length'), 7);
   assert.equal(await evaluate('document.querySelector(".page-number").textContent'), "8 / 8");
@@ -94,8 +103,14 @@ try {
   assert.equal(await evaluate('document.querySelector("#result-count").textContent'), "51");
   assert.equal(await evaluate('document.querySelector("#page-count").textContent'), "357");
   assert.equal(await evaluate('document.querySelector("#remove").disabled'), true);
+  await evaluate('document.querySelectorAll(".row-checkbox")[0].click(); document.querySelectorAll(".row-checkbox")[2].click(); document.activeElement.blur()');
+  assert.equal(await evaluate('document.querySelector("#remove-selected").textContent'), "Delete selected (2)");
+  await send("Emulation.setDeviceMetricsOverride", {width:1440,height:705,deviceScaleFactor:1,mobile:false});
+  await evaluate('document.querySelector("#results-card").scrollIntoView({block:"start"})');
+  await capture("site-review.png");
+  await send("Emulation.setDeviceMetricsOverride", {width:1440,height:1150,deviceScaleFactor:1,mobile:false});
   await evaluate('document.querySelector("#select-all").click()');
-  assert.equal(await evaluate('document.querySelector("#remove-selected").textContent'), "Удалить выбранные (51)");
+  assert.equal(await evaluate('document.querySelector("#remove-selected").textContent'), "Delete selected (51)");
   await evaluate('document.querySelector("[data-page=last]").click()');
   assert.equal(await evaluate('document.querySelector(".row-checkbox").checked'), true);
   await evaluate('document.querySelector("#clear-selection").click();document.querySelector("[data-page=first]").click()');
@@ -120,6 +135,7 @@ try {
   assert.equal(await evaluate("mockCalls.length"), 0);
   await send("Emulation.setDeviceMetricsOverride", {width:390,height:844,deviceScaleFactor:1,mobile:true});
   await evaluate('window.scrollTo(0,0)');
+  await evaluate('document.activeElement.blur()');
   await capture("bento-mobile.png");
   assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"), true);
   await send("Emulation.setEmulatedMedia", {features:[{name:"prefers-color-scheme",value:"light"}]});
@@ -142,7 +158,7 @@ try {
   await evaluate('document.querySelector("#clear-site").click()');
   assert.equal(await evaluate('document.querySelector("#result-count").textContent'), "354");
   await evaluate('document.querySelector("#select-all").click()');
-  assert.equal(await evaluate('document.querySelector("#remove-selected").textContent'), "Удалить выбранные (354)");
+  assert.equal(await evaluate('document.querySelector("#remove-selected").textContent'), "Delete selected (354)");
   await evaluate('document.querySelector("[data-page=last]").click()');
   assert.equal(await evaluate('Array.from(document.querySelectorAll(".row-checkbox")).every(box => box.checked)'), true);
   await evaluate('document.querySelector("#clear-selection").click()');
@@ -156,9 +172,9 @@ try {
   await evaluate('mockCalls.length=0;document.querySelector("#search-form").requestSubmit()');
   await new Promise(resolve => setTimeout(resolve,100));
   await evaluate('Array.from(document.querySelectorAll(".site-checkbox")).find(box => box.dataset.site === "single.example").click();Array.from(document.querySelectorAll(".site-checkbox")).find(box => box.dataset.site === "github.com").click()');
-  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Удалить ссылки сайтов (52)");
+  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Delete site matches (52)");
   await evaluate('Array.from(document.querySelectorAll(".site-button")).find(button => button.dataset.site === "youtube.com").click()');
-  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Удалить ссылки сайтов (52)");
+  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Delete site matches (52)");
   await evaluate('window.confirm=()=>false;document.querySelector("#remove-sites").click()');
   assert.equal(await evaluate("mockCalls.length"), 0);
   await evaluate('window.confirm=()=>true;document.querySelector("#remove-sites").click()');
@@ -166,9 +182,9 @@ try {
   assert.equal(await evaluate("mockCalls.length"), 52);
   assert.equal(await evaluate('mockCalls.every(url => ["github.com","single.example"].includes(new URL(url).hostname))'), true);
   assert.equal(await evaluate('document.querySelector("#page-count").textContent'), "305");
-  assert.equal(await evaluate('document.querySelector("#result-count").textContent'), "51");
+  assert.equal(await evaluate('document.querySelector("#result-count").textContent'), "305");
   await evaluate('document.querySelector("#select-sites").click()');
-  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Удалить ссылки сайтов (305)");
+  assert.equal(await evaluate('document.querySelector("#remove-sites").textContent'), "Delete site matches (305)");
   await evaluate('document.querySelector("#clear-sites").click()');
   assert.equal(await evaluate('document.querySelector("#remove-sites").disabled'), true);
   await evaluate('document.querySelector("#select-sites").click();document.querySelector("#remove-sites").click()');

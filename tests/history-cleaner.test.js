@@ -20,8 +20,8 @@ test("Chrome adapter searches all time and requests more than the default 100", 
 test("blank search cannot delete a previously previewed snapshot", async () => {
   const service = new HistoryCleaner({ async search() { return [{ url: "https://a" }]; } });
   await service.search("a");
-  await assert.rejects(service.search("   "), /Введите/);
-  await assert.rejects(service.removeMatches(), /Сначала/);
+  await assert.rejects(service.search("   "), /Enter/);
+  await assert.rejects(service.removeMatches(), /Search first/);
 });
 
 test("deletes all 350 matching URLs, deduplicates and preserves unrelated URLs", async () => {
@@ -73,11 +73,11 @@ test("failed search and editing the query invalidate the old snapshot", async ()
   });
   await service.search("a");
   service.clear();
-  await assert.rejects(service.removeMatches(), /Сначала/);
+  await assert.rejects(service.removeMatches(), /Search first/);
   await service.search("a");
   fail = true;
   await assert.rejects(service.search("b"), /search failed/);
-  await assert.rejects(service.removeMatches(), /Сначала/);
+  await assert.rejects(service.removeMatches(), /Search first/);
 });
 
 test("concurrent operations are rejected while deletion is pending", async () => {
@@ -88,9 +88,9 @@ test("concurrent operations are rejected while deletion is pending", async () =>
   });
   await service.search("a");
   const pending = service.removeMatches();
-  await assert.rejects(service.search("b"), /Дождитесь/);
-  await assert.rejects(service.removeMatches(), /Дождитесь/);
-  assert.throws(() => service.clear(), /Дождитесь/);
+  await assert.rejects(service.search("b"), /Wait/);
+  await assert.rejects(service.removeMatches(), /Wait/);
+  assert.throws(() => service.clear(), /Wait/);
   finish();
   assert.equal((await pending).deleted, 1);
 });
@@ -128,8 +128,8 @@ test("unknown or empty selection cannot delete anything", async () => {
     async deleteUrl(url) { calls.push(url); },
   });
   await service.search("a");
-  await assert.rejects(service.removeUrls(["https://a/1","https://unknown"]), /отсутствует/);
-  await assert.rejects(service.removeUrls([]), /Выберите/);
+  await assert.rejects(service.removeUrls(["https://a/1","https://unknown"]), /not in/);
+  await assert.rejects(service.removeUrls([]), /Select/);
   assert.deepEqual(calls, []);
 });
 

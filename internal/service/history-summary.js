@@ -3,7 +3,7 @@ export function siteName(url) {
     const parsed = new URL(url);
     return parsed.hostname || parsed.protocol;
   } catch {
-    return "Другие адреса";
+    return "Other addresses";
   }
 }
 

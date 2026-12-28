@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "История · Очистка по слову",
+  "name": "Chrome History Cleaner",
   "version": "1.0.0",
   "minimum_chrome_version": "96",
-  "description": "Найдите страницы в истории Chrome и удалите все их посещения.",
+  "description": "Search Chrome history by keyword, group results by site, and remove visits to selected URLs.",
   "permissions": [
     "history"
   ],
   "action": {
-    "default_title": "Очистить историю по слову"
+    "default_title": "Chrome History Cleaner"
   },
   "background": {
     "service_worker": "internal/app/background.js"

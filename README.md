@@ -1,66 +1,77 @@
 # Chrome History Cleaner
 
-Расширение для Chrome, которое помогает убрать из истории страницы по слову или адресу. Найдите старый запрос, просмотрите совпадения по сайтам и выберите, что удалить.
+Remove one search topic from your Chrome history, even when it spans dozens of sites. Search once, review the matches by site, then choose individual pages, multiple sites, or the full result set.
 
-![Поиск по истории Chrome и распределение найденных страниц по сайтам](screenshots/bento-desktop.png)
+**[Download the extension ZIP](https://github.com/Jhnvlglmlbrt/chrome-history-cleaner/releases/latest/download/chrome-history-cleaner.zip)** · [Installation](#install) · [Privacy](#privacy) · [Release notes](https://github.com/Jhnvlglmlbrt/chrome-history-cleaner/releases)
 
-> На скриншотах показаны тестовые данные. Интерфейс на русском языке.
+![Chrome History Cleaner showing search results grouped by site](screenshots/bento-desktop.png)
 
-## Установка
+## Why use it?
 
-1. [Скачайте архив проекта](https://github.com/Jhnvlglmlbrt/chrome-history-cleaner/archive/refs/heads/main.zip) и распакуйте его в постоянную папку.
-2. Откройте `chrome://extensions/` и включите **Режим разработчика**.
-3. Нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
-4. Откройте **История · Очистка по слову** в меню расширений.
+Imagine finishing a CSS Grid course. You want to remove tutorials and examples while keeping a few reference pages.
 
-Нужен Chrome 96 или новее. Сборка и установка зависимостей не требуются. Если переместите папку, загрузите расширение заново по новому пути.
+Search for **CSS Grid**. The chart shows which sites appear most often, down to sites with just one match. Check several sites to remove **only the matching URLs on those sites**. If you want to keep a particular page, open its site and use the individual page checkboxes instead.
 
-## Как выбрать страницы
-
-Введите слово или часть адреса и нажмите **Найти**. Поиск охватывает всю сохранённую историю. У каждого сайта показаны число уникальных адресов и их доля в результатах. Поддомены считаются отдельно.
-
-| Что хочется убрать | Как выбрать |
+| If you want to… | A good fit |
 | --- | --- |
-| Одну страницу | Нажмите **Удалить** рядом с адресом. |
-| Несколько ссылок | Отметьте строки и нажмите **Удалить выбранные**. Выбор сохраняется при перелистывании. |
-| Ссылки нескольких сайтов | Отметьте сайты в блоке **Чаще других** и нажмите **Удалить ссылки сайтов**. Название сайта открывает его ссылки для просмотра. |
-| Почти все сайты | Нажмите **Выбрать все сайты** и снимите флажки с тех, которые хотите оставить. |
-| Все совпадения | Нажмите **Удалить найденное** в общем списке. |
+| Review a topic across sites and decide which matching pages to remove | **Chrome History Cleaner** |
+| Preview a keyword search and erase every match from a popup | [History Cleaner](https://chromewebstore.google.com/detail/history-cleaner/phhkmcbhkgjkgfmefninhckplokpbpeg) |
+| Clear entire domains within a date range | [Domain History Cleaner](https://chromewebstore.google.com/detail/domain-history-cleaner-by/cidmegiimjefekfjdgbpcinkhpkoibag) |
+| Schedule keyword cleanup that also clears cache and site data | [History Cleaner by Keyword](https://chromewebstore.google.com/detail/history-cleaner-by-keywor/fgggdcomhpcmconipemoaigmoiebiiil) |
 
-Выбор сайтов и выбор отдельных ссылок независимы. Фильтр просмотра одного сайта ограничивает список внизу. Кнопка **Удалить ссылки сайтов** охватывает все отмеченные сайты, включая те, которые сейчас не открыты.
+The alternatives above are described in their Chrome Web Store listings. This extension runs on demand and leaves cookies, cache, downloads and bookmarks alone.
 
-**Удаление необратимо.** Chrome удаляет все посещения каждого выбранного URL. Другие адреса того же сайта сохраняются, если они не вошли в выбор. Проверьте количество адресов в окне подтверждения.
+## Install
 
-Оставьте вкладку открытой до передачи команд Chrome. Браузер может ещё обрабатывать их в фоне. Чтобы проверить результат, повторите поиск.
+1. [Download chrome-history-cleaner.zip](https://github.com/Jhnvlglmlbrt/chrome-history-cleaner/releases/latest/download/chrome-history-cleaner.zip) and extract it to a folder you plan to keep.
+2. Open `chrome://extensions/` and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`.
+4. Open **Chrome History Cleaner** from Chrome’s Extensions menu.
 
-## Светлая и тёмная темы
+Requires Chrome 96 or later. No build step, account or package installation is needed. To update, replace the files in the same folder and click **Reload** on the extension card.
 
-Тема следует системным настройкам. При узком окне карточки перестраиваются в одну колонку.
+## Review before deleting
+
+Chrome searches your available history. The chart counts unique URLs, so visiting the same page ten times adds one result. Subdomains appear separately.
+
+- **By site** — Check sites in the chart. Select all and uncheck the ones you want to keep. The site action includes matches on every checked site, even when you’re viewing just one.
+- **By page** — Click a site name to inspect its links. Select individual URLs or the entire filtered list. Page selections persist as you move through results and reset when you change sites or start another search.
+- **All matches** — Clear both selections and return to the full list to enable the global action.
+
+> **Site and page selections are separate.** Unchecking a page does not exclude it from a checked site. Use the page action for exceptions. Check the count before confirming.
+
+Deletion removes every visit to each chosen URL and cannot be undone. Keep the tab open while it submits requests. Chrome may still be processing them when the counter finishes. Repeat your search to check the result.
+
+![Review individual URLs on a single site](screenshots/site-review.png)
+
+## Light and dark themes
+
+The interface follows your system theme and adapts to narrow windows. All screenshots use synthetic history.
 
 <p>
-  <img src="screenshots/bento-mobile-light.png" width="320" alt="Светлая тема в узком окне">
-  <img src="screenshots/bento-mobile.png" width="320" alt="Тёмная тема в узком окне">
+  <img src="screenshots/bento-mobile-light.png" width="320" alt="Light theme in a narrow window">
+  <img src="screenshots/bento-mobile.png" width="320" alt="Dark theme in a narrow window">
 </p>
 
-## Данные и разрешения
+## Privacy
 
-Расширение запрашивает только [history](https://developer.chrome.com/docs/extensions/reference/api/history). Оно использует поиск Chrome и отправляет команды удаления для отдельных URL. Результаты остаются в памяти вкладки. Расширение не ведёт аналитику и не отправляет историю на сторонние серверы.
+The only permission is [history](https://developer.chrome.com/docs/extensions/reference/api/history). It lets the extension search and delete browsing history. The [Chrome adapter](internal/infra/chrome-history.js) calls `search` and `deleteUrl`. Results stay in the extension tab’s memory. No analytics, external servers or third-party runtime dependencies.
 
-Синхронизацией между устройствами управляет Chrome. Расширение не очищает cookies, кэш, закладки или активность аккаунта Google.
+Chrome manages history sync. Deletions can affect other synced devices. This tool does not manage Google My Activity.
 
-## Разработка
+## Development
 
-Код написан на JavaScript для Manifest V3. Интерфейс находится в `internal/app`, логика выбора адресов и статистика в `internal/service`, адаптер Chrome в `internal/infra`.
+The extension uses Manifest V3 and plain JavaScript. Load the repository root as an unpacked extension to run the source directly.
 
-Для проверки с Node.js 24 запустите в корне проекта
+Run the unit tests with Node.js 24 and regenerate screenshots with the browser check.
 
 ```sh
 node --test
 node scripts/browser-check.mjs
 ```
 
-Вторая команда рассчитана на стандартную установку Chrome в Windows. Она открывает временный профиль, подменяет API истории тестовыми данными и обновляет скриншоты. Реальное удаление из истории браузера эта проверка не выполняет.
+The browser check uses Chrome at its default Windows install location, a temporary profile and a simulated History API. It tests the interface without touching personal browsing history.
 
-## Лицензия
+## License
 
 [MIT](LICENSE) © 2026 Jhnvlglmlbrt

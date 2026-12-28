@@ -10,8 +10,8 @@ const status = document.querySelector("#status");
 const results = document.querySelector("#results");
 const progress = document.querySelector("#progress");
 const navigation = [...document.querySelectorAll("[data-page]")];
-const number = new Intl.NumberFormat("ru-RU");
-const date = new Intl.DateTimeFormat("ru-RU", { day:"numeric", month:"short", year:"numeric" });
+const number = new Intl.NumberFormat("en-US");
+const date = new Intl.DateTimeFormat("en-US", { day:"numeric", month:"short", year:"numeric" });
 let matches = [];
 let page = 0;
 let selectedSite = null;
@@ -36,9 +36,9 @@ function setBusy(value) {
   busy = value;
   query.disabled = value;
   search.disabled = value;
-  remove.disabled = value || matches.length === 0 || selectedSite !== null;
+
   document.querySelector("#clear-site").disabled = value;
-  document.querySelector("#delete-scope").hidden = selectedSite === null;
+
   for (const button of document.querySelectorAll(".site-button")) button.disabled = value;
   document.querySelector("#results-card").setAttribute("aria-busy", String(value));
   updateNavigation();
@@ -49,7 +49,7 @@ function renderSummary() {
   const summary = summarizeHistory(matches);
   document.querySelector("#page-count").textContent = number.format(summary.pages);
   document.querySelector("#site-count").textContent = number.format(summary.siteCount);
-  document.querySelector("#chart-total").textContent = "САЙТОВ: " + number.format(summary.siteCount);
+  document.querySelector("#chart-total").textContent = "SITES: " + number.format(summary.siteCount);
   document.querySelector("#chart-empty").hidden = matches.length > 0;
   const chart = document.querySelector("#chart");
   chart.replaceChildren();
@@ -59,7 +59,7 @@ function renderSummary() {
     checkbox.type = "checkbox";
     checkbox.className = "site-checkbox";
     checkbox.dataset.site = site.site;
-    checkbox.setAttribute("aria-label", "Выбрать сайт " + site.site);
+    checkbox.setAttribute("aria-label", "Select site " + site.site);
     checkbox.checked = selectedSites.has(site.site);
     checkbox.disabled = busy;
     checkbox.addEventListener("change", () => {
@@ -75,7 +75,7 @@ function renderSummary() {
     button.disabled = busy;
     button.setAttribute("aria-pressed", String(selectedSite === site.site));
     button.setAttribute("aria-controls", "results-card");
-    button.setAttribute("aria-label", site.site + ": " + site.count + " стр. Показать ссылки");
+    button.setAttribute("aria-label", site.site + ": " + site.count + " matching URLs. View pages");
     button.addEventListener("click", () => selectSite(site.site));
     const label = document.createElement("div");
     label.className = "bar-label";
@@ -87,7 +87,7 @@ function renderSummary() {
     count.className = "bar-count";
     count.textContent = number.format(site.count);
     const percent = document.createElement("small");
-    percent.textContent = new Intl.NumberFormat("ru-RU", { maximumFractionDigits:1 }).format(site.percent) + "%";
+    percent.textContent = new Intl.NumberFormat("en-US", { maximumFractionDigits:1 }).format(site.percent) + "%";
     count.append(percent);
     label.append(name, count);
     const track = document.createElement("div");
@@ -101,7 +101,7 @@ function renderSummary() {
     li.append(checkbox, button);
     chart.append(li);
   }
-  document.querySelector("#chart-note").textContent = "Все сайты, включая одну ссылку. Доли — от всех найденных страниц; поддомены — отдельно.";
+  document.querySelector("#chart-note").textContent = "Site checkboxes apply to all matches on each checked site, independently of page selections below.";
 }
 
 function renderResults() {
@@ -122,7 +122,7 @@ function renderResults() {
     checkbox.dataset.url = entry.url;
     checkbox.checked = selectedUrls.has(entry.url);
     checkbox.disabled = busy;
-    checkbox.setAttribute("aria-label", "Выбрать " + (entry.title || entry.url));
+    checkbox.setAttribute("aria-label", "Select " + (entry.title || entry.url));
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) selectedUrls.add(entry.url);
       else selectedUrls.delete(entry.url);
@@ -145,8 +145,8 @@ function renderResults() {
     visited.textContent = Number.isFinite(timestamp.getTime()) ? date.format(timestamp) : "";
     const deleteButton = document.createElement("button");
     deleteButton.className = "ghost row-delete";
-    deleteButton.textContent = "Удалить";
-    deleteButton.setAttribute("aria-label", "Удалить " + (entry.title || entry.url));
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", "Delete " + (entry.title || entry.url));
     deleteButton.disabled = busy;
     deleteButton.addEventListener("click", () => deleteEntries([entry.url], false));
     li.append(checkbox, icon, copy, visited, deleteButton);
@@ -157,8 +157,8 @@ function renderResults() {
   document.querySelector(".pagination-bottom").hidden = !filtered.length;
   for (const range of document.querySelectorAll(".page-range")) {
     range.textContent = filtered.length
-      ? `${number.format(current.start + 1)}–${number.format(current.end)} из ${number.format(filtered.length)}`
-      : "Нет записей";
+      ? `${number.format(current.start + 1)}–${number.format(current.end)} of ${number.format(filtered.length)}`
+      : "No results";
   }
   for (const label of document.querySelectorAll(".page-number")) {
     label.textContent = `${number.format(page + 1)} / ${number.format(current.pages)}`;
@@ -208,7 +208,7 @@ query.addEventListener("input", () => {
   page = 0;
   render();
   remove.disabled = true;
-  status.textContent = "Нажмите «Найти», чтобы обновить результаты.";
+  status.textContent = "Click Search to refresh results.";
 });
 
 document.querySelector("#search-form").addEventListener("submit", async event => {
@@ -222,16 +222,16 @@ document.querySelector("#search-form").addEventListener("submit", async event =>
   page = 0;
   render();
   setBusy(true);
-  status.textContent = "Поиск по всей истории…";
+  status.textContent = "Searching all saved history…";
   try {
     matches = await cleaner.search(query.value);
     matches.sort((a, b) => (b.lastVisitTime || 0) - (a.lastVisitTime || 0));
     render();
     status.textContent = matches.length
-      ? `Готово к очистке: ${number.format(matches.length)} адресов. Удалится весь список со всех страниц.`
-      : "Совпадений нет. Попробуйте другой запрос.";
+      ? `Matching URLs across all pages: ${number.format(matches.length)}.`
+      : "No matches. Try another search.";
   } catch (error) {
-    status.textContent = `Не удалось выполнить поиск: ${error.message}`;
+    status.textContent = `Search failed: ${error.message}`;
   } finally {
     setBusy(false);
   }
@@ -240,14 +240,14 @@ document.querySelector("#search-form").addEventListener("submit", async event =>
 function updateSelection() {
   updateSiteSelection();
   document.querySelector("#remove-selected").disabled = busy || !selectedUrls.size;
-  document.querySelector("#remove-selected").textContent = "Удалить выбранные (" + number.format(selectedUrls.size) + ")";
+  document.querySelector("#remove-selected").textContent = "Delete selected (" + number.format(selectedUrls.size) + ")";
   document.querySelector("#clear-selection").disabled = busy || !selectedUrls.size;
   const available = visibleMatches();
   document.querySelector("#select-page").disabled = busy || !available.length;
   const selectAll = document.querySelector("#select-all");
   selectAll.disabled = busy || !available.length;
-  selectAll.textContent = (selectedSite === null ? "Выбрать весь список (" : "Все ссылки сайта (") + number.format(available.length) + ")";
-  selectAll.title = selectedSite === null ? "Все найденные ссылки со всех страниц списка" : "Все найденные ссылки только выбранного сайта";
+  selectAll.textContent = (selectedSite === null ? "Select all matches (" : "Select all on this site (") + number.format(available.length) + ")";
+  selectAll.title = selectedSite === null ? "Select matches across all result pages" : "Select all matches on this site";
 
   for (const checkbox of document.querySelectorAll(".row-checkbox")) {
     checkbox.disabled = busy;
@@ -273,13 +273,16 @@ document.querySelector("#clear-selection").addEventListener("click", () => {
 });
 document.querySelector("#remove-selected").addEventListener("click", () => deleteEntries([...selectedUrls], false));
 remove.addEventListener("click", () => {
-  if (selectedSite !== null) return;
+  if (selectedSite !== null || selectedSites.size || selectedUrls.size) return;
   deleteEntries(matches.map(entry => entry.url), true);
 });
 
 function updateSiteSelection() {
   const available = new Set(matches.map(entry => siteName(entry.url)));
   for (const site of selectedSites) if (!available.has(site)) selectedSites.delete(site);
+  const restricted = selectedSite !== null || selectedSites.size > 0 || selectedUrls.size > 0;
+  remove.disabled = busy || !matches.length || restricted;
+  document.querySelector("#delete-scope").hidden = !restricted;
   const count = matches.filter(entry => selectedSites.has(siteName(entry.url))).length;
   for (const checkbox of document.querySelectorAll(".site-checkbox")) {
     checkbox.checked = selectedSites.has(checkbox.dataset.site);
@@ -288,10 +291,10 @@ function updateSiteSelection() {
   document.querySelector("#select-sites").disabled = busy || !available.size;
   document.querySelector("#clear-sites").disabled = busy || !selectedSites.size;
   document.querySelector("#remove-sites").disabled = busy || !count;
-  document.querySelector("#remove-sites").textContent = "Удалить ссылки сайтов (" + number.format(count) + ")";
+  document.querySelector("#remove-sites").textContent = "Delete site matches (" + number.format(count) + ")";
   document.querySelector("#sites-selection-count").textContent = selectedSites.size
-    ? "Выбрано сайтов: " + number.format(selectedSites.size) + " · ссылок: " + number.format(count)
-    : "Сайты не выбраны";
+    ? "Sites selected: " + number.format(selectedSites.size) + " · URLs: " + number.format(count)
+    : "No sites selected";
 }
 
 document.querySelector("#select-sites").addEventListener("click", () => {
@@ -306,14 +309,14 @@ document.querySelector("#clear-sites").addEventListener("click", () => {
 });
 document.querySelector("#remove-sites").addEventListener("click", () => {
   const urls = matches.filter(entry => selectedSites.has(siteName(entry.url))).map(entry => entry.url);
-  deleteEntries(urls, false, "Найденные ссылки выбранных сайтов (" + selectedSites.size + "): ");
+  deleteEntries(urls, false, "Matching URLs from checked sites (" + selectedSites.size + "): ");
 });
 
 async function deleteEntries(urls, all, siteScope = null) {
   if (busy || !urls.length) return;
-  const scope = siteScope || (all ? "ВСЕ найденные адреса: " : "Только выбранные адреса: ");
+  const scope = siteScope || (all ? "ALL matching URLs: " : "Selected URLs only: ");
   const detail = urls.length === 1 ? "\n" + urls[0] : "";
-  if (!window.confirm(scope + urls.length + detail + "\nВсе посещения этих адресов будут удалены. Отменить нельзя.")) return;
+  if (!window.confirm(scope + urls.length + detail + "\nDelete all visits to these URLs? This cannot be undone.")) return;
   setBusy(true);
   deleting = true;
   progress.hidden = false;
@@ -323,23 +326,27 @@ async function deleteEntries(urls, all, siteScope = null) {
   try {
     const outcome = await cleaner.removeUrls(urls, ({ processed, total }) => {
       progress.value = processed;
-      const message = "Передано Chrome: " + number.format(processed) + " из " + number.format(total) + ". Не закрывайте вкладку.";
+      const message = "Processed: " + number.format(processed) + " of " + number.format(total) + ". Keep this tab open.";
       status.textContent = message;
       localStatus.textContent = message;
       if (siteScope) document.querySelector("#sites-operation-status").textContent = message;
     });
     matches = outcome.remaining;
+    if (siteScope || (selectedSite !== null && !visibleMatches().length)) {
+      selectedSite = null;
+      page = 0;
+    }
     selectedUrls.clear();
     for (const entry of outcome.failed) selectedUrls.add(entry.url);
     render();
-    const message = "Команды удаления переданы Chrome: " + number.format(outcome.deleted) + "." +
-      (outcome.failed.length ? " Не удалось передать: " + outcome.failed.length + ". Они отмечены для повтора." : "") +
-      " Chrome может ещё обрабатывать удаление. Повторный поиск проверит результат.";
+    const message = "Deletion requests sent to Chrome: " + number.format(outcome.deleted) + "." +
+      (outcome.failed.length ? " Failed requests: " + outcome.failed.length + ". These URLs are selected for retry." : "") +
+      " Chrome may still be processing requests. Search again to check.";
     status.textContent = message;
     localStatus.textContent = message;
     if (siteScope) document.querySelector("#sites-operation-status").textContent = message;
   } catch (error) {
-    status.textContent = "Ошибка удаления: " + error.message;
+    status.textContent = "Deletion failed: " + error.message;
     localStatus.textContent = status.textContent;
     if (siteScope) document.querySelector("#sites-operation-status").textContent = status.textContent;
   } finally {

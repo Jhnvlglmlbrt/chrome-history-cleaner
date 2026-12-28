@@ -1,87 +1,87 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>История — пространство для важного</title>
+  <title>Chrome History Cleaner</title>
   <link rel="stylesheet" href="internal/app/styles.css">
 </head>
 <body>
 <main>
   <header id="top" class="workspace-header">
-    <div class="workspace-title"><span class="eyebrow">УПРАВЛЕНИЕ ИСТОРИЕЙ</span><h1>История Chrome<span>.</span></h1><p>Найдите ненужные страницы и удалите их посещения.</p></div>
-    <nav class="header-nav" aria-label="Разделы"><a href="#search-title">Поиск</a><a href="#chart-title">Сайты</a><a href="#results-card">Ссылки <span aria-hidden="true">↘</span></a></nav>
+    <div class="workspace-title"><span class="eyebrow">BROWSING HISTORY</span><h1>Chrome History Cleaner<span>.</span></h1><p>Search by keyword, review the sites, and delete only the visits you choose.</p></div>
+    <nav class="header-nav" aria-label="Sections"><a href="#search-title">Search</a><a href="#chart-title">Sites</a><a href="#results-card">Pages <span aria-hidden="true">↘</span></a></nav>
   </header>
   <div class="bento">
     <section class="card search-card" aria-labelledby="search-title">
-      <div class="card-label"><span>01 / ПОИСК</span><span aria-hidden="true">↗</span></div>
-      <h2 id="search-title">Что оставим в прошлом?</h2>
-      <p class="muted">Слово, название сайта или часть адреса.</p>
+      <div class="card-label"><span>01 / SEARCH</span><span aria-hidden="true">↗</span></div>
+      <h2 id="search-title">Search your history</h2>
+      <p class="muted">Enter a keyword, a site name, or part of a URL.</p>
       <form id="search-form">
-        <label class="sr-only" for="query">Слово или часть адреса</label>
-        <div class="search-row"><span class="search-icon" aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Например, youtube.com" autocomplete="off" required autofocus><button id="search" type="submit">Найти <span aria-hidden="true">→</span></button></div>
+        <label class="sr-only" for="query">Keyword or URL</label>
+        <div class="search-row"><span class="search-icon" aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Try youtube.com" autocomplete="off" required autofocus><button id="search" type="submit">Search <span aria-hidden="true">→</span></button></div>
       </form>
-      <div class="search-meta"><span>Вся сохранённая история</span><span>Без передачи данных</span></div>
+      <div class="search-meta"><span>All saved history</span><span>Local search</span></div>
     </section>
-    <section class="card metric metric-pages" aria-label="Количество найденных страниц">
-      <div class="card-label">НАЙДЕНО СТРАНИЦ <span aria-hidden="true">▤</span></div>
+    <section class="card metric metric-pages" aria-label="Matching pages">
+      <div class="card-label">MATCHING PAGES <span aria-hidden="true">▤</span></div>
       <strong id="page-count" class="metric-value">0</strong>
-      <span class="metric-caption">уникальных адресов</span>
+      <span class="metric-caption">unique URLs</span>
       <div class="metric-decoration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </section>
-    <section class="card metric metric-sites" aria-label="Количество сайтов">
-      <div class="card-label">САЙТОВ <span aria-hidden="true">◎</span></div>
+    <section class="card metric metric-sites" aria-label="Matching sites">
+      <div class="card-label">SITES <span aria-hidden="true">◎</span></div>
       <strong id="site-count" class="metric-value">0</strong>
-      <span class="metric-caption">в результатах поиска</span>
+      <span class="metric-caption">in these results</span>
       <div class="orbit" aria-hidden="true"><span>↗</span></div>
     </section>
     <section class="card chart-card" aria-labelledby="chart-title">
-      <div class="card-label"><span>02 / ОБЗОР</span><span id="chart-total" class="chip">ВСЕ САЙТЫ</span></div>
-      <div class="section-heading"><h2 id="chart-title">Чаще других</h2><span class="muted">по числу страниц</span></div>
-      <p class="chart-description">Название сайта открывает ссылки. Флажок выбирает сайт для удаления.</p>
-      <div id="chart-empty" class="chart-empty"><span aria-hidden="true">▥</span><strong>Здесь появится ваша статистика</strong><p>Введите запрос — покажем, какие сайты<br>встречаются чаще всего.</p></div>
-      <div class="site-selection-actions"><button id="select-sites" class="ghost">Выбрать все сайты</button><button id="clear-sites" class="ghost" disabled>Снять выбор сайтов</button></div>
-      <ol id="chart" class="chart" aria-label="Все сайты по числу найденных страниц"></ol>
-      <div class="site-selection-footer"><span id="sites-selection-count" class="hint" role="status">Сайты не выбраны</span><button id="remove-sites" disabled>Удалить ссылки сайтов</button></div>
+      <div class="card-label"><span>02 / OVERVIEW</span><span id="chart-total" class="chip">ALL SITES</span></div>
+      <div class="section-heading"><h2 id="chart-title">Sites by frequency</h2><span class="muted">by matching URLs</span></div>
+      <p class="chart-description">Click a site to view its pages. Check a box to select its matches.</p>
+      <div id="chart-empty" class="chart-empty"><span aria-hidden="true">▥</span><strong>No sites to show yet</strong><p>Search to see how many pages match on each site.</p></div>
+      <div class="site-selection-actions"><button id="select-sites" class="ghost">Select all sites</button><button id="clear-sites" class="ghost" disabled>Clear site selection</button></div>
+      <ol id="chart" class="chart" aria-label="Sites ranked by matching pages"></ol>
+      <div class="site-selection-footer"><span id="sites-selection-count" class="hint" role="status">No sites selected</span><button id="remove-sites" disabled>Delete site matches</button></div>
       <p id="sites-operation-status" class="hint" role="status" aria-live="polite"></p>
-      <p id="chart-note" class="hint">Считаем страницы, а не повторные посещения.</p>
+      <p id="chart-note" class="hint">Each URL counts once, regardless of visits.</p>
     </section>
     <section class="card cleanup-card" aria-labelledby="cleanup-title">
-      <div class="card-label"><span>03 / ОЧИСТКА</span><span aria-hidden="true">✳</span></div>
-      <div><h2 id="cleanup-title">Можно отпустить.</h2><p class="muted">Все посещения найденных страниц<br>удалятся из истории Chrome.</p></div>
+      <div class="card-label"><span>03 / CLEANUP</span><span aria-hidden="true">✳</span></div>
+      <div><h2 id="cleanup-title">Clear all matches</h2><p class="muted">This removes all visits to every matching URL across all result pages.</p></div>
       <div class="cleanup-bottom">
-        <p id="status" role="status" aria-live="polite">Начните с поиска.</p>
-        <progress id="progress" hidden aria-label="Ход удаления"></progress>
-        <button id="remove" class="danger" disabled>Удалить найденное <span aria-hidden="true">↗</span></button>
-        <p id="delete-scope" class="hint" hidden>Для удаления отдельных ссылок отметьте их в списке ниже. Общая очистка доступна после возврата ко всем результатам.</p>
-        <p class="hint">После подтверждения · Без возможности отмены</p>
+        <p id="status" role="status" aria-live="polite">Run a search to get started.</p>
+        <progress id="progress" hidden aria-label="Deletion progress"></progress>
+        <button id="remove" class="danger" disabled>Delete all matches <span aria-hidden="true">↗</span></button>
+        <p id="delete-scope" class="hint" hidden>Clear your selections and return to all results to enable this action.</p>
+        <p class="hint">Requires confirmation · Cannot be undone</p>
       </div>
     </section>
     <section id="results-card" class="card results-card" aria-labelledby="results-title">
       <div class="results-header">
-        <div><div class="card-label">04 / РЕЗУЛЬТАТЫ</div><h2 id="results-title" tabindex="-1">Найденные страницы <span id="result-count" class="count-badge">0</span></h2></div>
-        <span class="muted">Сначала последние посещённые</span>
+        <div><div class="card-label">04 / RESULTS</div><h2 id="results-title" tabindex="-1">Matching pages <span id="result-count" class="count-badge">0</span></h2></div>
+        <span class="muted">Most recently visited first</span>
       </div>
-      <div id="site-filter" class="site-filter" hidden><div><span class="filter-label">ССЫЛКИ САЙТА</span><strong id="selected-site"></strong></div><button id="clear-site" class="ghost">Все результаты ×</button></div>
+      <div id="site-filter" class="site-filter" hidden><div><span class="filter-label">FILTERED BY SITE</span><strong id="selected-site"></strong></div><button id="clear-site" class="ghost">All results ×</button></div>
       <div class="selection-toolbar">
-        <div class="selection-actions"><button id="select-all" class="ghost">Выбрать весь список</button><button id="select-page" class="ghost">Выбрать текущую страницу</button><button id="clear-selection" class="ghost" disabled>Снять выбор</button></div>
-        <button id="remove-selected" disabled>Удалить выбранные (0)</button>
+        <div class="selection-actions"><button id="select-all" class="ghost">Select all matches</button><button id="select-page" class="ghost">Select this page</button><button id="clear-selection" class="ghost" disabled>Clear selection</button></div>
+        <button id="remove-selected" disabled>Delete selected (0)</button>
       </div>
-      <p id="selection-status" class="selection-status" role="status" aria-live="polite">Отметьте ссылки для удаления. Выбор сохраняется при переходе между страницами списка.</p>
+      <p id="selection-status" class="selection-status" role="status" aria-live="polite">Select the URLs to delete. Your selection carries over between result pages.</p>
       <div class="pagination pagination-top">
-        <span class="page-range">Нет записей</span>
-        <nav aria-label="Навигация по результатам сверху"><button data-page="first" class="ghost" disabled>⇤ В начало</button><button data-page="prev" class="ghost" aria-label="Предыдущая страница" disabled>←</button><span class="page-number">1 / 1</span><button data-page="next" class="ghost" aria-label="Следующая страница" disabled>→</button><button data-page="last" class="ghost" disabled>В конец ⇥</button></nav>
+        <span class="page-range">No results</span>
+        <nav aria-label="Results navigation, top"><button data-page="first" class="ghost" disabled>⇤ First</button><button data-page="prev" class="ghost" aria-label="Previous page" disabled>←</button><span class="page-number">1 / 1</span><button data-page="next" class="ghost" aria-label="Next page" disabled>→</button><button data-page="last" class="ghost" disabled>Last ⇥</button></nav>
       </div>
-      <div id="list-empty" class="list-empty"><span aria-hidden="true">⌕</span><div><strong>Найдите то, что больше не нужно</strong><p>Совпадения появятся здесь. Перед удалением можно проверить весь список.</p></div></div>
-      <ol id="results" class="results" aria-label="Найденные страницы"></ol>
+      <div id="list-empty" class="list-empty"><span aria-hidden="true">⌕</span><div><strong>Search to see matching pages</strong><p>Review the full list before deleting anything.</p></div></div>
+      <ol id="results" class="results" aria-label="Matching pages"></ol>
       <div class="pagination pagination-bottom" hidden>
         <span class="page-range"></span>
-        <nav aria-label="Навигация по результатам снизу"><button data-page="first" class="ghost" disabled>⇤ В начало</button><button data-page="prev" class="ghost" aria-label="Предыдущая страница" disabled>←</button><span class="page-number">1 / 1</span><button data-page="next" class="ghost" aria-label="Следующая страница" disabled>→</button><button data-page="last" class="ghost" disabled>В конец ⇥</button></nav>
+        <nav aria-label="Results navigation, bottom"><button data-page="first" class="ghost" disabled>⇤ First</button><button data-page="prev" class="ghost" aria-label="Previous page" disabled>←</button><span class="page-number">1 / 1</span><button data-page="next" class="ghost" aria-label="Next page" disabled>→</button><button data-page="last" class="ghost" disabled>Last ⇥</button></nav>
       </div>
     </section>
   </div>
-  <footer><span>Закладки, cookies и другие страницы сайтов сохраняются.</span><a href="#top">Наверх ↑</a><span>Во время удаления оставьте вкладку открытой.</span></footer>
+  <footer><span>Bookmarks and cookies stay intact.</span><a href="#top">Back to top ↑</a><span>Keep this tab open during deletion.</span></footer>
 </main>
 <script type="module" src="internal/app/page.js"></script>
 </body>

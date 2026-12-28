@@ -15,15 +15,15 @@ export class HistoryCleaner {
   }
 
   clear() {
-    if (this.#busy) throw new Error("Дождитесь завершения операции.");
+    if (this.#busy) throw new Error("Wait for the current operation to finish.");
     this.#matches = [];
   }
 
   async search(query) {
-    if (this.#busy) throw new Error("Дождитесь завершения операции.");
+    if (this.#busy) throw new Error("Wait for the current operation to finish.");
     this.#matches = [];
     const text = query.trim();
-    if (!text) throw new Error("Введите слово или часть адреса.");
+    if (!text) throw new Error("Enter a keyword or part of a URL.");
     this.#busy = true;
     try {
       const entries = await this.#repository.search(text);
@@ -42,12 +42,12 @@ export class HistoryCleaner {
   }
 
   async removeUrls(urls, onProgress = () => {}) {
-    if (this.#busy) throw new Error("Дождитесь завершения операции.");
+    if (this.#busy) throw new Error("Wait for the current operation to finish.");
     const requested = new Set(urls);
     const known = new Set(this.#matches.map(entry => entry.url));
-    if ([...requested].some(url => !known.has(url))) throw new Error("Адрес отсутствует в результатах поиска.");
-    if (!this.#matches.length) throw new Error("Сначала найдите записи.");
-    if (!requested.size) throw new Error("Выберите страницы.");
+    if ([...requested].some(url => !known.has(url))) throw new Error("This URL is not in the search results.");
+    if (!this.#matches.length) throw new Error("Search first.");
+    if (!requested.size) throw new Error("Select pages to delete.");
     this.#busy = true;
     const snapshot = this.#matches.filter(entry => requested.has(entry.url));
     const failed = [];
