@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "История · Очистка по слову",
+  "version": "1.0.0",
+  "minimum_chrome_version": "96",
+  "description": "Найдите страницы в истории Chrome и удалите все их посещения.",
+  "permissions": [
+    "history"
+  ],
+  "action": {
+    "default_title": "Очистить историю по слову"
+  },
+  "background": {
+    "service_worker": "internal/app/background.js"
+  }
+}
